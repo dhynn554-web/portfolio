@@ -66,4 +66,6 @@ portfolio/
 
 *Currently learning, building, and exploring. More milestones ahead.*
 
+##thank you 
+
 © 2026 Dhyan Krishna. All rights reserved.
