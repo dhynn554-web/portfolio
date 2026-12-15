@@ -1,0 +1,246 @@
+/* ==========================================================
+   DHYAN KRISHNA PORTFOLIO - style.css
+   Dark only. Obsidian navy background, one orange accent.
+   Change colours and type in :root. The rest of the file
+   reads those variables, so you rarely need to hunt for hex.
+   ========================================================== */
+
+/* 1. DESIGN TOKENS */
+:root {
+  --bg: #0B1220;            /* page background */
+  --surface: #111A2E;       /* panels and lists */
+  --line: #1E2A44;          /* borders and dividers */
+  --text: #E6EBF5;          /* body and headings */
+  --muted: #93A0B8;         /* secondary text */
+  --accent: #FF8547;        /* primary orange: buttons, borders, large highlights */
+  --accent-hover: #E66D32;  /* orange hover */
+  --accent-text: #F4A261;   /* smaller orange text */
+
+  /* Two different system stacks: narrow sans for headings, serif for reading. */
+  --display: "Arial Narrow", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --body: Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  /* Type scale. Hero size is set on h1, below. */
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(2rem, 5vw, 3rem);
+
+  --gap: clamp(1.25rem, 5vw, 5rem);
+}
+
+/* 2. BASE */
+* { box-sizing: border-box; }
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: var(--text-base)/1.7 var(--body);
+}
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 var(--gap); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+/* Same highlight everywhere, including buttons and nav. Dark text on the primary orange. */
+::selection { background: var(--accent); color: var(--bg); }
+
+h1, h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1;
+  margin: 0 0 1.25rem;
+}
+h2 { font-size: var(--text-xl); }
+p { max-width: 38rem; margin: 0 0 1rem; } /* keeps a line under about 80 characters */
+.note { color: var(--muted); font-style: italic; }
+
+/* Short empty sections. A left rule, not a big empty card. */
+.section.is-empty { padding: clamp(1.75rem, 4vw, 2.75rem) 0; }
+.empty-line {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--muted);
+  border-left: 2px solid var(--accent);
+  padding-left: 1rem;
+}
+
+/* 3. NAVIGATION */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 1rem;
+  padding: .75rem var(--gap);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font: 800 1.25rem var(--display); text-decoration: none; margin-right: auto; }
+.links { display: flex; gap: 1.15rem; font: 700 .95rem var(--display); }
+.links a { text-decoration: none; padding: .25rem 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+.links a:hover, .links a.active { border-color: var(--accent); color: var(--accent-text); }
+.btn-small {
+  font: 700 .95rem var(--display);
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: .3rem .8rem;
+  cursor: pointer;
+}
+.btn-small:hover { border-color: var(--accent); color: var(--accent-text); }
+.burger { display: none; }
+
+/* 4. HERO */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100svh - 3.5rem);
+  display: flex;
+  align-items: center;
+}
+/* Solid only behind the words, so the crosshair can show in the open space to the right. */
+.hero .wrap {
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(90deg, var(--bg) 0 40rem, transparent 40rem);
+}
+.role {
+  font: 700 1.1rem var(--display);
+  color: var(--accent-text);
+  margin: 0 0 .25rem;
+}
+h1 { font-size: clamp(3.75rem, 12vw, 8.5rem); line-height: .86; margin: 1rem 0 1.25rem; max-width: 100%; }
+.lead { font-size: var(--text-lg); }
+.btn {
+  display: inline-block;
+  margin-top: .5rem;
+  padding: .75rem 1.5rem;
+  font: 800 1.05rem var(--display);
+  text-decoration: none;
+  color: var(--bg);
+  background: var(--accent);
+  transition: background .15s;
+}
+.btn:hover { background: var(--accent-hover); }
+
+/* Quiet crosshair. script.js moves it. It sits behind the text panel. */
+.cross-x, .cross-y {
+  position: absolute;
+  background: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+.cross-x { height: 1px; left: 0; right: 0; }
+.cross-y { width: 1px; top: 0; bottom: 0; }
+.coords {
+  position: absolute;
+  margin: 0;
+  font: var(--text-sm) var(--mono);
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity .2s;
+}
+.hero.live .cross-x, .hero.live .cross-y { opacity: .22; }
+.hero.live .coords { opacity: .55; }
+
+/* 5. SECTIONS */
+.section { padding: clamp(3.5rem, 9vw, 7rem) 0; border-top: 1px solid var(--line); }
+
+/* About: heading and place on the left, the two paragraphs in one column. */
+.about {
+  display: grid;
+  grid-template-columns: minmax(14rem, 18rem) minmax(0, 38rem);
+  column-gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+  justify-content: space-between;
+}
+.about-heading h2 { margin-bottom: .75rem; }
+.about-copy p:last-child { margin-bottom: 0; }
+
+.facts { margin: 0; max-width: 40rem; border: 1px solid var(--line); background: var(--surface); }
+.facts div { padding: .7rem 1rem; border-bottom: 1px solid var(--line); }
+.facts div:last-child { border-bottom: 0; }
+.facts dt { font: 700 .9rem var(--display); color: var(--muted); }
+.facts dd { margin: 0; line-height: 1.4; }
+
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem; }
+.skills h3 { font: 800 1.3rem var(--display); margin: 0 0 .75rem; }
+.skills ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.skills li {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: .2rem .75rem;
+  font-family: var(--display);
+  font-weight: 700;
+}
+.skills .practising li { border-color: var(--accent); color: var(--accent-text); }
+
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2rem; }
+.project { border: 1px solid var(--line); background: var(--surface); padding: 1.25rem; }
+.project h3 { font: 800 1.4rem var(--display); margin: .5rem 0; }
+.project p { font-size: 1rem; }
+.status {
+  font: 700 var(--text-sm) var(--display);
+  color: var(--accent-text);
+  border: 1px solid var(--accent);
+  padding: .1rem .5rem;
+}
+.tags { font: var(--text-sm) var(--mono); color: var(--muted); margin: 0; }
+.project a { font-weight: 700; color: var(--accent-text); }
+
+.contact { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem; }
+.contact a {
+  display: inline-block;
+  padding: .6rem 1.25rem;
+  border: 1px solid var(--line);
+  font: 800 1.05rem var(--display);
+  text-decoration: none;
+}
+.contact a:hover { border-color: var(--accent); color: var(--accent-text); }
+
+.footer { border-top: 1px solid var(--line); padding: 1.5rem 0; font-size: .95rem; color: var(--muted); }
+
+/* 6. PAGE LOAD: one calm reveal on the hero only */
+@keyframes rise { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: none; } }
+.hero .wrap > * { animation: rise .6s ease both; }
+.hero .wrap > :nth-child(2) { animation-delay: .1s; }
+.hero .wrap > :nth-child(3) { animation-delay: .2s; }
+.hero .wrap > :nth-child(4) { animation-delay: .3s; }
+
+/* 7. RESPONSIVE */
+/* Seven links need the menu before the row gets cramped. */
+@media (max-width: 1020px) {
+  .burger { display: block; }
+  .links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    max-height: calc(100svh - 4rem);
+    overflow: auto;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: .5rem var(--gap) .75rem;
+  }
+  .links.open { display: flex; }
+  .links a { padding: .7rem 0; }
+}
+@media (max-width: 760px) {
+  .about { grid-template-columns: 1fr; row-gap: 1.25rem; }
+  .hero .wrap { background: var(--bg); }
+  .cross-x, .cross-y, .coords { display: none; }
+}
+
+/* 8. ACCESSIBILITY: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
