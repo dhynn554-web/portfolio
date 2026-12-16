@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dhyan Krishna | BCA student and aspiring full stack developer</title>
+  <meta name="description" content="Portfolio of Dhyan Krishna, a first-year BCA student in Kochi learning software development.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="nav">
+    <a class="brand" href="#top">Dhyan Krishna</a>
+    <nav id="menu" class="links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#education">Education</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="burger" class="btn-small burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO: move the cursor over this area to move the crosshair -->
+    <section class="hero" id="hero">
+      <div class="cross-x" aria-hidden="true"></div>
+      <div class="cross-y" aria-hidden="true"></div>
+      <p class="coords" id="coords" aria-hidden="true">x 0, y 0</p>
+
+      <div class="wrap">
+        <p class="role">Aspiring full stack developer, Kochi</p>
+        <h1>Dhyan<br>Krishna</h1>
+        <p class="lead">I am a BCA student learning to build software. This page is my workbook: what I am studying, what I am trying, and what I make along the way.</p>
+        <a class="btn" href="#projects">See my work</a>
+      </div>
+    </section>
+
+    <!-- ABOUT: the place sits beside the heading; the two paragraphs stay in one reading column -->
+    <section id="about" class="section">
+      <div class="wrap about">
+        <div class="about-heading">
+          <h2>About</h2>
+          <p class="note">Based in Kochi, Kerala, India.</p>
+        </div>
+        <div class="about-copy">
+          <p>I am a BCA student exploring the world of software development, programming and technology. I enjoy understanding how things work, experimenting with new ideas and turning concepts into practical projects.</p>
+          <p>Currently, I am building my foundation in programming and web development while exploring opportunities to create useful digital products.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS: filled from SKILLS in script.js -->
+    <section id="skills" class="section">
+      <div class="wrap">
+        <h2>Skills</h2>
+        <p class="note">An honest list. I update it as things move from "exploring" to "practising".</p>
+        <div id="skill-list" class="skills"></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS: filled from PROJECTS in script.js -->
+    <section id="projects" class="section">
+      <div class="wrap">
+        <h2>Projects</h2>
+        <p class="note">Small builds and experiments. Add yours in script.js.</p>
+        <div id="project-list" class="projects"></div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS: empty until real items are added in script.js -->
+    <section id="achievements" class="section is-empty">
+      <div class="wrap">
+        <h2>Achievements</h2>
+        <p class="empty-line">More milestones ahead. Currently learning, building and exploring.</p>
+      </div>
+    </section>
+
+    <!-- EDUCATION: facts already on the page, moved out of About -->
+    <section id="education" class="section">
+      <div class="wrap">
+        <h2>Education</h2>
+        <dl class="facts">
+          <div><dt>Degree</dt><dd>Bachelor of Computer Applications</dd></div>
+          <div><dt>Specialisation</dt><dd>Full Stack AI Development</dd></div>
+          <div><dt>Year</dt><dd>First year</dd></div>
+          <div><dt>University</dt><dd>JAIN (Deemed-to-be University), School of Future Technology</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS: empty until real items are added in script.js -->
+    <section id="certifications" class="section is-empty">
+      <div class="wrap">
+        <h2>Certifications</h2>
+        <p class="empty-line">More milestones ahead. Currently learning, building and exploring.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT: links are set from CONFIG in script.js -->
+    <section id="contact" class="section">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p>Open to learning opportunities, collaboration and feedback.</p>
+        <ul class="contact">
+          <li><a id="link-email" href="#">Email</a></li>
+          <li><a id="link-github" href="#" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a id="link-linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">Dhyan Krishna, <span id="year"></span>. Built with HTML, CSS and JavaScript.</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
